@@ -1,0 +1,39 @@
+.github/workflows/verify.yml
+  s_8fb8fdc29ecba1::t_838708a86ab081 1-37
+.gitignore
+  s_8fb8fdc29ecba1::t_562d1bdef0668a 1
+Cargo.lock
+  s_8fb8fdc29ecba1::t_9fb8d4b4d16a8c 1-7
+Cargo.toml
+  s_8fb8fdc29ecba1::t_57dc465f5fa2b8 1-9
+README.md
+  s_8fb8fdc29ecba1::t_6b0a89910d03d1 1-44
+action.yml
+  s_8fb8fdc29ecba1::t_0965c46fea3446 1-33
+engine/cli.rs
+  s_8fb8fdc29ecba1::t_7efe1e154cdfa1 1-79
+engine/migration.rs
+  s_8fb8fdc29ecba1::t_dd6448a74288bd 1-274
+scripts/run.sh
+  s_8fb8fdc29ecba1::t_bc7d1b78184701 1-61
+tests/action.sh
+  s_8fb8fdc29ecba1::t_892ed6ef5eacbf 1-59
+tests/cli.rs
+  s_8fb8fdc29ecba1::t_4eec7f8a691e39 1-58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c8ed91327c5db4e698228055f4aacf5e35779660",
+  "prompts": {},
+  "sessions": {
+    "s_8fb8fdc29ecba1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24194-d404-7ed3-bbb0-0c67c3bcbb54",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "apetrosyan <apetrosyan@qase.io>"
+    }
+  }
+}
