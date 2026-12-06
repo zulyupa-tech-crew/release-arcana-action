@@ -1,0 +1,19 @@
+tests/action.sh
+  s_8fb8fdc29ecba1::t_c3c2dc1b4fccd9 41-46,49-50,53-54,57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "290a0f48517574f622f9dad312c086ae759da4ec",
+  "prompts": {},
+  "sessions": {
+    "s_8fb8fdc29ecba1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24194-d404-7ed3-bbb0-0c67c3bcbb54",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "apetrosyan <apetrosyan@qase.io>"
+    }
+  }
+}
