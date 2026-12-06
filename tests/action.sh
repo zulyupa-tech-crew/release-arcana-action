@@ -38,22 +38,22 @@ run_action() {
 }
 
 run_action 0 "$clean" "$risk" false
-rg -q '^## The Build$' "$fixture/summary"
-rg -q '^## Tower of Migrations$' "$fixture/summary"
-rg -q 'db/002.sql:1: DROP COLUMN' "$fixture/summary"
-rg -q '^## Wheel of Rollback$' "$fixture/summary"
-rg -q '^risk-detected=true$' "$fixture/output"
-rg -q '^::warning' "$fixture/log"
+grep -q '^## The Build$' "$fixture/summary"
+grep -q '^## Tower of Migrations$' "$fixture/summary"
+grep -q 'db/002.sql:1: DROP COLUMN' "$fixture/summary"
+grep -q '^## Wheel of Rollback$' "$fixture/summary"
+grep -q '^risk-detected=true$' "$fixture/output"
+grep -q '^::warning' "$fixture/log"
 
 run_action 1 "$clean" "$risk" true
-rg -q 'db/002.sql:1: DROP COLUMN' "$fixture/summary"
-rg -q '^risk-detected=true$' "$fixture/output"
+grep -q 'db/002.sql:1: DROP COLUMN' "$fixture/summary"
+grep -q '^risk-detected=true$' "$fixture/output"
 
 run_action 0 "$base" "$clean" true
-rg -q 'No matching migration risks' "$fixture/summary"
-rg -q '^risk-detected=false$' "$fixture/output"
+grep -q 'No matching migration risks' "$fixture/summary"
+grep -q '^risk-detected=false$' "$fixture/output"
 
 run_action 2 bad-ref "$risk" false
-rg -q 'Could not resolve base revision' "$fixture/log"
+grep -q 'Could not resolve base revision' "$fixture/log"
 test ! -s "$fixture/summary"
 printf 'Action integration tests passed\n'
