@@ -1,0 +1,37 @@
+name: Verify Release Arcana
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Test the Rust CLI and Action runner
+        run: |
+          cargo test --locked --offline
+          bash tests/action.sh
+      - name: Create a migration fixture
+        id: fixture
+        shell: bash
+        run: |
+          git config user.name 'Release Arcana CI'
+          git config user.email 'ci@example.invalid'
+          printf 'base=%s\n' "$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          mkdir -p fixture
+          printf '%s\n' 'ALTER TABLE accounts DROP COLUMN nickname;' > fixture/001.sql
+          git add -- fixture/001.sql
+          git commit -m 'Test a destructive migration'
+      - name: Run the published Action interface
+        id: arcana
+        uses: ./
+        with:
+          base: ${{ steps.fixture.outputs.base }}
+          ci-status: pass
+      - name: Verify the warning output
+        shell: bash
+        env:
+          RISK_DETECTED: ${{ steps.arcana.outputs.risk-detected }}
+        run: test "$RISK_DETECTED" = true

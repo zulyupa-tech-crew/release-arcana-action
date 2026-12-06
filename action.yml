@@ -1,0 +1,33 @@
+name: Release Arcana
+description: Review SQL migration risks with three release cards in your GitHub job summary.
+branding:
+  icon: activity
+  color: orange
+inputs:
+  base:
+    description: Git revision already deployed or otherwise used as the baseline.
+    required: true
+  head:
+    description: Candidate Git revision. Defaults to the checked-out HEAD.
+    default: HEAD
+  ci-status:
+    description: Status supplied by your workflow. Accepted values are pass, fail, and unknown.
+    default: unknown
+  fail-on-risk:
+    description: Fail the step on a matching migration rule or failed CI.
+    default: 'false'
+outputs:
+  risk-detected:
+    description: Whether the scanner found a migration risk or received a failed CI status.
+    value: ${{ steps.reading.outputs.risk-detected }}
+runs:
+  using: composite
+  steps:
+    - id: reading
+      shell: bash
+      env:
+        ARCANA_BASE: ${{ inputs.base }}
+        ARCANA_HEAD: ${{ inputs.head }}
+        ARCANA_CI: ${{ inputs.ci-status }}
+        ARCANA_GATE: ${{ inputs.fail-on-risk }}
+      run: bash "$GITHUB_ACTION_PATH/scripts/run.sh"
